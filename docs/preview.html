@@ -392,8 +392,7 @@
         applyRainConfig();
       }
 
-      variantSelect.addEventListener('change', () => {
-        const v = variantSelect.value;
+      function applyVariant(v) {
         if (!v) {
           variantLink.removeAttribute('href');
           variantLink.onload = null;
@@ -406,7 +405,29 @@
         if (variantLink.sheet) {
           onVariantReady();
         }
+      }
+
+      function restoreVariantFromUrl() {
+        const requested = new URL(window.location.href).searchParams.get('variant');
+        const variant = Array.from(variantSelect.options).some((option) => option.value === requested)
+          ? requested : '';
+        if (variantSelect.value !== variant) {
+          variantSelect.value = variant;
+          applyVariant(variant);
+        }
+      }
+
+      variantSelect.addEventListener('change', () => {
+        const variant = variantSelect.value;
+        applyVariant(variant);
+        const url = new URL(window.location.href);
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+        if (variant) url.searchParams.set('variant', variant);
+        else url.searchParams.delete('variant');
+        history.pushState(null, '', url);
       });
+      window.addEventListener('popstate', restoreVariantFromUrl);
+      restoreVariantFromUrl();
 
       toggleRain.addEventListener('click', () => {
         rainEnabled = !rainEnabled;
