@@ -4,6 +4,7 @@
 
 **Repo:** [github.com/ianalloway/openclaw-theme-neon](https://github.com/ianalloway/openclaw-theme-neon)
 
+[![Animation checks](https://github.com/ianalloway/openclaw-theme-neon/actions/workflows/ci.yml/badge.svg)](https://github.com/ianalloway/openclaw-theme-neon/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![OpenClaw plugin theme](https://img.shields.io/badge/OpenClaw-plugin_theme_%E2%89%A52026.10.9-brightgreen)](https://docs.openclaw.ai/plugins/manifest/surfaces#themes)
 [![CSS + JS](https://img.shields.io/badge/stack-CSS%20%2B%20JS-00ff41)](theme.css)
